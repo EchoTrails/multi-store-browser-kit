@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>扩店和续费 · EchoTrails</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="budget.js"></script><script defer src="stages.js"></script><script defer src="stages-ui.js"></script>
+</head>
+<body>
+  <header><div class="brand">EchoTrails</div><a href="index.html">返回固定月费试算</a></header>
+  <main>
+    <h1>年中扩店，次年变价</h1>
+    <p class="intro">初始报价为虚构示例。请用相同服务范围的人民币报价对照。每行代表店数和月费不变的一段时间，按完整月份计算。</p>
+    <div class="layout">
+      <section class="input-sheet">
+        <div class="toolbar stages"><h2><label for="tsv">分段报价</label></h2><div><button id="example">虚构示例</button><button id="clear">仅留表头</button></div></div>
+        <p class="notice" id="format">从表格粘贴九列，含表头。月费已经是全部店铺的合计，不要再乘店数。免费项请填 0。</p>
+        <textarea aria-describedby="format" wrap="off" spellcheck="false" autocomplete="off" id="tsv" placeholder="解压完整工具包并启用 JavaScript。"></textarea>
+        <div class="toolbar stages"><button id="run">重新计算</button><span>人民币元 · 离线运行</span></div>
+        <p class="error" role="alert" id="error"></p>
+        <details open><summary>如何拆分月份？</summary>
+          <p>第一年 1–12 月，第二年 13–24 月。比如第 7 月扩店，第 13 月续费，填 1–6、7–12 和 13–24 三行。任一方案变价时，两份方案都在同一个月拆分。</p>
+          <p>每段费用 = 全团队月费 × 月数 + 本段一次性费用 − 本段优惠。按合同把费用和优惠各记一次。两年用同一张表，不做汇率转换。</p>
+        </details>
+      </section>
+      <section class="totals">
+        <h2>费用对照</h2>
+        <div id="summary" aria-live="polite"></div>
+        <button class="save" id="save" disabled>导出逐段明细 .md</button>
+        <p class="note">店月数 = 各段店数 × 对应月数，再求和。平均每店每月只在显示时四舍五入。关闭前请保存。</p>
+      </section>
+    </div>
+    <footer>仅比较输入的费用，不预设任何品牌价格。不要填写店铺名称、账号或付款信息。</footer>
+  </main>
+</body>
+</html>

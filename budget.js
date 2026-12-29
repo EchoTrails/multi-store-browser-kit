@@ -80,7 +80,7 @@ const Budget = (() => {
     ].join('\n');
   }
 
-  return {rows, metrics, quote, money, diff, markdown};
+  return {rows, metrics, quote, money, diff, markdown, parse};
 })();
 
 if (typeof module !== 'undefined') module.exports = Budget;
