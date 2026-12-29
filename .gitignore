@@ -1,0 +1,6 @@
+/local/
+/exports/
+/quote-*.md
+*.local.*
+.DS_Store
+Thumbs.db

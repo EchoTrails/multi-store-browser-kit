@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>多店铺浏览器费用试算 · EchoTrails</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="budget.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path fill="currentColor" d="M0 2h32v7H0zm0 10h22v7H0zm0 10h13v7H0z"/></svg> EchoTrails</div>
+    <span>本地计算 · 不上传数据</span>
+  </header>
+  <main>
+    <h1>多店铺浏览器费用试算</h1>
+    <p class="intro">用相同的店铺数、成员数和服务范围，对照两份报价。金额单位：人民币元。</p>
+    <noscript>请启用本地 JavaScript 运行试算，或按 README 中的公式手工核算。</noscript>
+    <p id="loading">请解压完整工具包，将本页与 budget.js、app.js、styles.css 放在同一目录。</p>
+    <div class="layout" id="tool" hidden>
+      <section class="input-sheet" aria-labelledby="quotes">
+        <div class="toolbar">
+          <h2 id="quotes">报价明细</h2>
+          <div><button id="example">填入示例</button> <button id="clear">清空</button></div>
+        </div>
+        <p class="notice" id="hint"></p>
+        <table aria-labelledby="quotes">
+          <colgroup><col class="names"><col><col></colgroup>
+          <thead><tr><th scope="col">项目</th><th scope="col">方案 A</th><th scope="col">方案 B</th></tr></thead>
+          <tbody id="entries"></tbody>
+        </table>
+      </section>
+      <section class="totals" aria-labelledby="title">
+        <div class="toolbar"><h2 id="title">费用对照</h2><small>人民币 / CNY</small></div>
+        <div aria-live="polite" aria-atomic="true" id="summary"></div>
+        <button class="save" id="save" disabled>导出对照表 (.md)</button>
+        <p class="note">假设计费数量和常规月费不变。次年不再计入一次性费用和首年优惠。导出文件包含输入值与计算结果。</p>
+      </section>
+    </div>
+    <details>
+      <summary>如何填写整包报价和促销价？</summary>
+      <p>按设备计费用实际计费的设备数量。一个套餐覆盖所有店铺时，计费数量填 1，每份月价填整包月费。网络、成员如已包含在套餐内，对应另付费用填 0。只按月收费的项目无需填写一次性费用，填 0 即可。</p>
+      <p>若部分设备首月免单，仍按常规月价填写，首年优惠只填符合条件的减免合计。不要既按折后月价填报又重复扣减。阶梯用量、跨币种或次年变价的合同需要分段另算。</p>
+      <p>常规月费 = 计费数量 × 每份月价 + 另付网络费 + 成员及其他月费。<br>首年费用 = 常规月费 × 12 + 一次性费用 − 首年优惠。次年费用 = 常规月费 × 12。</p>
+    </details>
+    <footer>只填写费用和数量，无需输入店名、账号或密码。关闭页面前请导出需要保留的结果。</footer>
+  </main>
+</body>
+</html>
